@@ -124,3 +124,5 @@ LTO_CLANG_FULL y -> n
 ```
 
 已复核 vmlinux 的 AArch64 架构、Image 头部偏移 56 的标识和 SHA-256。此次只验证学习用内核镜像，未打包 boot.img 或进行实机验证。
+
+[下一步 · 构建相机模块](14-imgsensor-module.md)
