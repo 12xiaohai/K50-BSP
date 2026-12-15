@@ -88,3 +88,39 @@ cd ~/Desktop/K50-BSP
 export PATH="$PWD/toolchain/clang-r416183b/bin:$PATH"
 make -C kernel/rubens-s-oss O="$PWD/out/kernel/rubens.Vmuzwtue" ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi- -j4 Image
 ```
+
+## 2026-12-16 · ThinLTO 复试 · 已验证
+
+Full LTO 链接时，ld.lld 驻留内存约 12.6 GiB，虚拟机可用内存降到约 100 MiB，Swap 剩余为 0。复查进程、输出目录和内存后，主动停止本次 Full LTO 链接。保留原目录和日志，使用相同工具链和板级片段，在新目录中改用 ThinLTO，检查 CFI 仍然开启。原构建选项保留为默认值。日期按虚拟机本地时间记录。
+
+```bash
+cd ~/Desktop/K50-BSP
+RUBENS_LTO=thin JOBS=5 bash scripts/build-rubens.sh image
+```
+
+ThinLTO 生成 ARM64 Image，Full LTO 未完成。退出码 0，日志为 `out/kernel/step13-thin-20261215185419.log`。
+
+```text
+Output: out/kernel/rubens.xLiuLvdY
+CONFIG_TARGET_PRODUCT_RUBENS=y
+CONFIG_LTO_CLANG_THIN=y
+CONFIG_CFI_CLANG=y
+CONFIG_MTK_V4L2_IMGSENSOR=m
+PASS config
+  Machine:                           AArch64
+PASS core
+PASS imx582
+  Machine:                           AArch64
+Image bytes 47120124 magic 41524d64
+a617b87fa84853a7d9e167296f9fbacedf80000e6edb52133ba6c98795181204  arch/arm64/boot/Image
+PASS Image
+```
+
+对比两次实际生成的 .config，变化如下。
+
+```text
+LTO_CLANG_FULL y -> n
+ LTO_CLANG_THIN n -> y
+```
+
+已复核 vmlinux 的 AArch64 架构、Image 头部偏移 56 的标识和 SHA-256。此次只验证学习用内核镜像，未打包 boot.img 或进行实机验证。

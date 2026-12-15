@@ -1,6 +1,6 @@
 # K50 BSP 开发记录
 
-**2026-12-16 · 当前进度**　[第 13 步](steps/13-rubens-build.md) 内核与 IMX582 对象通过，Image 未完成。
+**2026-12-16 · 当前进度**　[第 13 步](steps/13-rubens-build.md) ThinLTO 生成 ARM64 Image，Full LTO 未完成。
 
 目标是在保留原厂 MIUI 的条件下学习 MT6895 内核和 Camera 驱动。实机内核为 **5.10.168**，本次公开源码为 **5.10.66**。目前已完成实机只读采集、源码分析和基础工具链验证，还没有编译模块、解锁或刷机。
 
@@ -20,7 +20,7 @@
 | 10 | [跟踪 IMX582 的识别过程](steps/10-imx582-probe.md) | 源码已核对 | 定位 `get_id` 回调和预期 ID `0x0582` |
 | 11 | [安装并验证编译工具](steps/11-build-tools.md) | 已验证 | 56 个包校验通过，Clang 14 输出 ARM64 ELF，DTC 1.6.1 往返转换通过 |
 | 12 | [切换到 Ubuntu 主工作区](steps/12-ubuntu-primary.md) | 已验证 | 已合入第 11 步，重新验证源码、工具链和 AArch64 链接产物 |
-| 13 | [K50 内核试编译](steps/13-rubens-build.md) | 部分完成 | 内核与 IMX582 对象通过，Image 未完成 |
+| 13 | [K50 内核试编译](steps/13-rubens-build.md) | 已验证 | ThinLTO 生成 ARM64 Image，Full LTO 未完成 |
 
 ## 怎么看这些记录
 

@@ -43,8 +43,19 @@ build() {
 bash "$src/scripts/kconfig/merge_config.sh" -m "$cfg/gki_defconfig" "$board" > merge.log 2>&1 ||
     { tail -n 15 merge.log; exit 1; }
 cp .config requested.config
+# Opt in to ThinLTO on memory-constrained machines. Keep CFI enabled.
+case "${RUBENS_LTO:-full}" in
+    full) lto=FULL ;;
+    thin)
+        lto=THIN
+        bash "$src/scripts/config" --file .config -d LTO_CLANG_FULL -e LTO_CLANG_THIN
+        ;;
+    *) echo "RUBENS_LTO must be full or thin" >&2; exit 2 ;;
+esac
 build config olddefconfig
-grep -E '^(CONFIG_(ARM64|ARCH_MEDIATEK|MODULES|TARGET_PRODUCT_RUBENS|BUILD_PRODUCT_NAME|MTK_V4L2_IMGSENSOR|MTK_IMGSENSOR|CUSTOM_KERNEL_IMGSENSOR|CC_VERSION_TEXT|LTO_CLANG_FULL|CFI_CLANG)=|# CONFIG_MTK_IMGSENSOR is not set)' .config | tee selected.txt
+grep -Fxq "CONFIG_LTO_CLANG_$lto=y" .config
+grep -Fxq 'CONFIG_CFI_CLANG=y' .config
+grep -E '^(CONFIG_(ARM64|ARCH_MEDIATEK|MODULES|TARGET_PRODUCT_RUBENS|BUILD_PRODUCT_NAME|MTK_V4L2_IMGSENSOR|MTK_IMGSENSOR|CUSTOM_KERNEL_IMGSENSOR|CC_VERSION_TEXT|LTO_CLANG_FULL|LTO_CLANG_THIN|CFI_CLANG)=|# CONFIG_MTK_IMGSENSOR is not set)' .config | tee selected.txt
 for opt in ARM64=y ARCH_MEDIATEK=y MODULES=y TARGET_PRODUCT_RUBENS=y MTK_V4L2_IMGSENSOR=m; do
     grep -Fxq "CONFIG_$opt" .config || { echo "Missing CONFIG_$opt"; exit 1; }
 done
@@ -68,5 +79,15 @@ echo "PASS imx582"
 [[ $mode == image ]] || exit 0
 build image Image
 test -s arch/arm64/boot/Image
+llvm-readelf -h vmlinux | grep 'Machine:.*AArch64'
+python3 - <<'CHECK_IMAGE'
+from pathlib import Path
+p = Path('arch/arm64/boot/Image')
+with p.open('rb') as f:
+    header = f.read(64)
+if header[56:60].hex() != '41524d64' or p.stat().st_size < 4096:
+    raise SystemExit('Invalid arm64 Image header')
+print('Image bytes', p.stat().st_size, 'magic', header[56:60].hex())
+CHECK_IMAGE
 sha256sum arch/arm64/boot/Image
 echo "PASS Image"
