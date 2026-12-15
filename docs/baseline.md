@@ -1,6 +1,6 @@
 # Redmi K50 实机基线
 
-记录日期为 2026-12-15。下表来自已有的 ADB 采集文件，只代表采集时的状态。
+记录日期为 2026-12-15。下表来自已有的 ADB 采集文件，只代表采集时的状态。参见[采集操作](steps/01-adb-baseline.md)和[开发记录](README.md)。
 
 | 项目 | 记录值 |
 | --- | --- |
@@ -23,7 +23,7 @@ mtk_cam_isp -> v4l2_fwnode
 imgsensor   -> v4l2_fwnode
 ```
 
-还观察到 `mtk_cam_plat_mt6895`、`mtk_cam_plat_util`、`camera_eeprom` 和 `mtk_ccu` 已加载。相机服务报告 5 个设备，物理传感器数量、型号、子驱动框架和 HAL 类型仍待验证。
+还观察到 `mtk_cam_plat_mt6895`、`mtk_cam_plat_util`、`camera_eeprom` 和 `mtk_ccu` 已加载。相机服务报告 5 个设备。[公开源码](steps/09-camera-kbuild.md)中已找到 V4L2 子驱动配置。实机固件中的具体实现、物理传感器数量与型号、HAL 类型仍待验证。
 
 ## 证据边界
 

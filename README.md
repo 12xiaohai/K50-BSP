@@ -1,14 +1,17 @@
 # K50 BSP 开发工作区
 
-在保留原厂 MIUI 的前提下，研究 Redmi K50（`rubens`、MT6895）的 Linux 内核、设备树和相机驱动。第一项实验是在电脑上找到与实机版本对应的 `imgsensor.ko`，核对它的依赖和版本信息。这个阶段不用解锁手机。
+在保留原厂 MIUI 的前提下，研究 Redmi K50（`rubens`、MT6895）的 Linux 内核、设备树和相机驱动。现阶段无需解锁手机。
+
+**[开发记录与当前进度](docs/README.md)**　每一步单独一篇 Markdown，包含命令、结果、问题和复查方法。
 
 ## 从这里开始
 
-1. 阅读[实机基线](docs/baseline.md)，核对机型、固件版本和已有证据。
-2. 按[固件分析步骤](docs/firmware.md)准备原厂包。原始数据只放在本地，分析结果写进 [docs/experiments](docs/experiments/template.md)。
-3. 阅读[内核工作区说明](kernel/README.md)，在 Linux 环境中准备独立的上游源码树。确认构建环境后再写第一个外部模块。
+1. 对照[实机基线](docs/baseline.md)和[上游版本](manifests/README.md)，区分原厂运行内核与公开源码。
+2. 查看 [Ubuntu 源码导入](docs/steps/08-kernel-import.md)和[编译工具检查](docs/steps/11-build-tools.md)。
+3. 从 [Camera 构建配置](docs/steps/09-camera-kbuild.md)读到 [IMX582 探测流程](docs/steps/10-imx582-probe.md)。
+4. 有对应固件后，按[固件分析计划](docs/firmware.md)核对原厂模块。用[记录模板](docs/experiments/template.md)保存结果。
 
-当前仓库提供目录、记录模板和检查脚本。原厂固件、内核源码、工具链和可刷写镜像均需另行准备。
+Git 仓库提供目录、开发记录、模板和检查脚本。Ubuntu 工作区中另行导入的内核源码不会随本仓库一起克隆。仓库也不包含固件、工具链或可刷写镜像。
 
 ## 目录约定
 

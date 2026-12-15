@@ -1,6 +1,8 @@
 # 内核源码工作区
 
-建议将独立的上游 Git 仓库放到 `kernel/rubens-s-oss/` 或 `kernel/mt6895-community/`。这些目录由各自的 Git 仓库管理。主仓库只保留本说明、上游版本记录、自研驱动、配置和补丁。
+Ubuntu 的 `kernel/rubens-s-oss/` 当前是按提交导入的[归档快照](../docs/steps/08-kernel-import.md)，不带上游 Git 历史。请用该目录中的 `.micode-source-revision` 核对来源。在这里运行 `git rev-parse HEAD` 可能读到外层 K50-BSP 工程的提交。
+
+如需独立克隆上游仓库，另选空目录，保留现有快照和本地改动。主仓库只保留说明、上游版本记录、自研驱动、配置和补丁。
 
 先阅读 [MiCode 的 rubens-s-oss](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/rubens-s-oss)，再对照[社区 MT6895 内核](https://github.com/AviumUI-Rubens/android_kernel_xiaomi_mt6895)。两个来源都需要与[实机基线](../docs/baseline.md)逐项核对。
 
