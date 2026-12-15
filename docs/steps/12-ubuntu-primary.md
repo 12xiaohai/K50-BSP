@@ -29,3 +29,5 @@ bash scripts/check-workspace.sh
 内核源码快照与 `out/` 不在工程 Git 历史中。修改内核时另存补丁到 `patches/kernel/`。Windows 的副本不会随本地提交自动更新。
 
 [开发记录](../README.md)　|　[上一步](11-build-tools.md)
+
+[下一步 · K50 内核试编译](13-rubens-build.md)
