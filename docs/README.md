@@ -1,6 +1,6 @@
 # K50 BSP 开发记录
 
-**2026-12-15 · 当前进度**　[第 11 步](steps/11-build-tools.md)已通过。Ubuntu 已安装基础编译工具，完成 ARM64 编译、链接和设备树转换测试。下一步核对 Android Clang `r416183b` 和 MTK 内核构建入口。
+**2026-12-15 · 当前进度**　[Ubuntu 主工作区](steps/12-ubuntu-primary.md)已就绪。下一步核对 Android Clang `r416183b` 和 MTK 内核构建入口。
 
 目标是在保留原厂 MIUI 的条件下学习 MT6895 内核和 Camera 驱动。实机内核为 **5.10.168**，本次公开源码为 **5.10.66**。目前已完成实机只读采集、源码分析和基础工具链验证，还没有编译模块、解锁或刷机。
 
@@ -19,6 +19,7 @@
 | 09 | [从 defconfig 追到 imgsensor.ko](steps/09-camera-kbuild.md) | 源码已核对 | 查明 V4L2 配置和子驱动对象的组合方式 |
 | 10 | [跟踪 IMX582 的识别过程](steps/10-imx582-probe.md) | 源码已核对 | 定位 `get_id` 回调和预期 ID `0x0582` |
 | 11 | [安装并验证编译工具](steps/11-build-tools.md) | 已验证 | 56 个包校验通过，Clang 14 输出 ARM64 ELF，DTC 1.6.1 往返转换通过 |
+| 12 | [切换到 Ubuntu 主工作区](steps/12-ubuntu-primary.md) | 已验证 | 已合入第 11 步，重新验证源码、工具链和 AArch64 链接产物 |
 
 ## 怎么看这些记录
 
@@ -31,8 +32,8 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| Windows 桌面 `K50/K50-BSP/` | Git 工程，原始 ADB 报告留在上级目录 |
-| Ubuntu `~/Desktop/K50-BSP/` | 实际开发目录，下文的 Ubuntu 命令以此为起点 |
+| Windows 桌面 `K50/K50-BSP/` | 迁移时的 Windows 副本，原始 ADB 报告留在上级目录 |
+| Ubuntu `~/Desktop/K50-BSP/` | 主工作区，编辑、编译、验证和 Git 提交均在这里进行 |
 | Windows 桌面 `share/` ↔ Ubuntu `/mnt/hgfs/share/` | Git 离线包、内核源码压缩包、导入脚本 |
 | [实机基线](baseline.md) · [上游版本](../manifests/README.md) | 对照运行中的系统与公开源码 |
 | [原厂固件分析计划](firmware.md) | 待取得同版本固件后，离线查找原厂模块 |

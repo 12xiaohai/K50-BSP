@@ -154,3 +154,5 @@ cat test.dts
 ---
 
 [开发记录](../README.md)　|　[上一步](10-imx582-probe.md)
+
+[下一步 · 切换到 Ubuntu 主工作区](12-ubuntu-primary.md)
